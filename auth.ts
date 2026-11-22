@@ -22,7 +22,7 @@ export const config = {
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        if (credentials == null) return;
+        if (credentials == null) return null;
 
         const user = await prisma.user.findFirst({
           where: {
@@ -46,6 +46,8 @@ export const config = {
 
           return null;
         }
+
+        return null;
       },
     }),
   ],
